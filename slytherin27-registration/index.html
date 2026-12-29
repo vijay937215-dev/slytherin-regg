@@ -1891,7 +1891,7 @@
                     <th>IEEE ID</th>
                     <th>Amount</th>
                     <th>Transaction ID</th>
-                    <th>Payment Status</th>
+                    <th>Screenshot</th>
                     <th>Date</th>
                     <th>Reg Status</th>
                     <th>Actions</th>
@@ -1994,8 +1994,8 @@
     /* ===================================================================
        1. SUPABASE CONFIGURATION
     ==================================================================== */
-    const DEFAULT_SUPABASE_URL = 'https://stszirhwjjqdevirrdpp.supabase.co';
-    const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_HswZINwuYp0qaBPXfR-1vw_dt0VRhU2';
+    const DEFAULT_SUPABASE_URL = 'YOUR_SUPABASE_URL';
+    const DEFAULT_SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
 
     const SUPABASE_URL = localStorage.getItem('sly27_sb_url') || DEFAULT_SUPABASE_URL;
     const SUPABASE_ANON_KEY = localStorage.getItem('sly27_sb_key') || DEFAULT_SUPABASE_ANON_KEY;
@@ -2351,10 +2351,10 @@
         team_name: teamName,
         department,
         college_name: collegeName,
-        leader_name: leaderName,
-        leader_phone: leaderPhone,
-        member_name: memberName || null,
-        member_phone: memberPhone || null,
+        team_leader_name: leaderName,
+        team_leader_contact: leaderPhone,
+        second_member_name: memberName || null,
+        second_member_contact: memberPhone || null,
         selected_event: selectedEvent,
         is_ieee_member: isIeee,
         ieee_membership_id: isIeee ? ieeeId : null,
@@ -2492,7 +2492,7 @@
           registration_number: regNumber,
           ...registrationDraft,
           transaction_id: utr,
-          payment_screenshot_path: filePath
+          payment_screenshot_url: filePath
         };
 
         const { error: insertError } = await sbClient
@@ -2536,8 +2536,8 @@
 
       const { data: adminRow, error } = await sbClient
         .from('admin_users')
-        .select('id')
-        .eq('id', session.user.id)
+        .select('user_id')
+        .eq('user_id', session.user.id)
         .single();
 
       if (error || !adminRow) return showAdminLogin();
@@ -2574,8 +2574,8 @@
 
         const { data: adminRow, error: adminErr } = await sbClient
           .from('admin_users')
-          .select('id')
-          .eq('id', data.user.id)
+          .select('user_id')
+          .eq('user_id', data.user.id)
           .single();
 
         if (adminErr || !adminRow) {
@@ -2689,10 +2689,10 @@
           <td>${escapeHtml(r.team_name)}</td>
           <td>${escapeHtml(r.department)}</td>
           <td>${escapeHtml(r.college_name)}</td>
-          <td>${escapeHtml(r.leader_name)}</td>
-          <td>${escapeHtml(r.leader_phone)}</td>
-          <td>${escapeHtml(r.member_name || '—')}</td>
-          <td>${escapeHtml(r.member_phone || '—')}</td>
+          <td>${escapeHtml(r.team_leader_name)}</td>
+          <td>${escapeHtml(r.team_leader_contact)}</td>
+          <td>${escapeHtml(r.second_member_name || '—')}</td>
+          <td>${escapeHtml(r.second_member_contact || '—')}</td>
           <td>${r.is_ieee_member ? getStatusBadge(r.ieee_verification_status) : '<span class="badge badge-neutral">Non-IEEE</span>'}</td>
           <td>${escapeHtml(r.ieee_membership_id || '—')}</td>
           <td>₹${Number(r.payment_amount)}</td>
@@ -2712,14 +2712,14 @@
       document.getElementById('admin-detail-body').innerHTML = buildAdminDetailHtml(r, '<p style="color:var(--silver);">Loading screenshot...</p>');
       document.getElementById('admin-detail-modal').classList.add('open');
 
-      if (sbClient && r.payment_screenshot_path) {
+      if (sbClient && r.payment_screenshot_url) {
         const { data, error } = await sbClient.storage
           .from('payment-screenshots')
-          .createSignedUrl(r.payment_screenshot_path, 300);
+          .createSignedUrl(r.payment_screenshot_url, 300);
         const slot = document.getElementById('admin-screenshot-slot');
         if (!slot) return;
         if (!error && data?.signedUrl) {
-          const isPdf = r.payment_screenshot_path.toLowerCase().endsWith('.pdf');
+          const isPdf = r.payment_screenshot_url.toLowerCase().endsWith('.pdf');
           slot.innerHTML = isPdf
             ? `<a href="${data.signedUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-silver btn-sm">OPEN PDF PROOF</a>`
             : `<a href="${data.signedUrl}" target="_blank" rel="noopener noreferrer"><img src="${data.signedUrl}" alt="Payment Screenshot" style="max-width:100%; max-height:260px; border-radius:8px; border:1px solid rgba(220,20,60,0.45);" /></a>`;
@@ -2733,7 +2733,7 @@
       const canApprove =
         r.payment_verification_status === 'Verified' &&
         (!r.is_ieee_member || r.ieee_verification_status === 'Verified') &&
-        r.team_name && r.department && r.college_name && r.leader_name && r.leader_phone;
+        r.team_name && r.department && r.college_name && r.team_leader_name && r.team_leader_contact;
 
       return `
         <div class="section-kicker">${escapeHtml(r.registration_number)}</div>
@@ -2743,8 +2743,8 @@
           <div><strong>College:</strong> ${escapeHtml(r.college_name)}</div>
           <div><strong>Department:</strong> ${escapeHtml(r.department)}</div>
           <div><strong>Event:</strong> ${escapeHtml(r.selected_event)}</div>
-          <div><strong>Leader:</strong> ${escapeHtml(r.leader_name)} (${escapeHtml(r.leader_phone)})</div>
-          <div><strong>Member 2:</strong> ${escapeHtml(r.member_name || 'None')} ${r.member_phone ? `(${escapeHtml(r.member_phone)})` : ''}</div>
+          <div><strong>Leader:</strong> ${escapeHtml(r.team_leader_name)} (${escapeHtml(r.team_leader_contact)})</div>
+          <div><strong>Member 2:</strong> ${escapeHtml(r.second_member_name || 'None')} ${r.second_member_contact ? `(${escapeHtml(r.second_member_contact)})` : ''}</div>
           <div><strong>Reg Status:</strong> ${getStatusBadge(r.registration_status)}</div>
         </div>
 
@@ -2885,7 +2885,7 @@
       ];
       const rows = adminRegistrations.map((r) => [
         r.registration_number, r.team_name, r.department, r.college_name,
-        r.leader_name, r.leader_phone, r.member_name || '', r.member_phone || '',
+        r.team_leader_name, r.team_leader_contact, r.second_member_name || '', r.second_member_contact || '',
         r.selected_event, r.is_ieee_member ? 'YES' : 'NO', r.ieee_membership_id || '',
         r.ieee_verification_status, r.payment_amount, r.transaction_id,
         r.payment_verification_status, r.registration_status, r.created_at
