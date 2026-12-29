@@ -1,0 +1,2927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SLYTHERIN'27 | WIE Technical Events — Jeppiaar Engineering College</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    /* =====================================================================
+       MAIN WEBSITE THEME: PURE BLACK, DARK CRIMSON, BURGUNDY, SILVER, WHITE
+       (Strictly separated from the Emerald Forest Intro)
+    ===================================================================== */
+    :root {
+      --bg-black: #030304;
+      --bg-obsidian: #090608;
+      --burgundy: #2b020a;
+      --crimson-dark: #4f0311;
+      --crimson: #8e001c;
+      --crimson-bright: #dc143c;
+      --crimson-glow: #ff1e42;
+      --silver-light: #f1f5f9;
+      --silver: #b8c2ce;
+      --silver-dark: #6f7a88;
+      --glass-bg: rgba(12, 6, 9, 0.8);
+      --crimson-border: rgba(220, 20, 60, 0.42);
+      --font-display: 'Cinzel', serif;
+      --font-tech: 'Orbitron', sans-serif;
+      --font-body: 'Rajdhani', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-black);
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(142, 0, 28, 0.22), transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(79, 3, 17, 0.28), transparent 50%),
+        var(--bg-black);
+      color: #ffffff;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       1. CINEMATIC PHOTOREALISTIC EMERALD PYTHON INTRO (GREEN ONLY)
+    ===================================================================== */
+    #cinematic-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), visibility 1s;
+    }
+
+    #cinematic-intro.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-photo-stage {
+      position: absolute;
+      inset: -4%;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0;
+      animation: introPhotoFadeIn 2.2s ease forwards 0.5s;
+    }
+
+    @keyframes introPhotoFadeIn {
+      0% { opacity: 0; filter: brightness(0.18) contrast(1.15); }
+      100% { opacity: 1; filter: brightness(0.76) contrast(1.08); }
+    }
+
+    #intro-snake-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      transform-origin: center center;
+      animation: cinematicZoomPan 8.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform;
+    }
+
+    @keyframes cinematicZoomPan {
+      0% { transform: scale(1.02) translate(0, 0); }
+      55% { transform: scale(1.12) translate(-1%, -0.8%); }
+      100% { transform: scale(1.19) translate(0.6%, -1.4%); }
+    }
+
+    .intro-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(4, 34, 18, 0.14) 0%, rgba(1, 12, 6, 0.65) 60%, rgba(0, 0, 0, 0.94) 100%);
+    }
+
+    .forest-fog-overlay {
+      position: absolute;
+      inset: -18%;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 25% 35%, rgba(16, 110, 58, 0.28), transparent 56%),
+        radial-gradient(ellipse at 75% 65%, rgba(6, 54, 28, 0.34), transparent 54%);
+      filter: blur(48px);
+      opacity: 0;
+      animation: forestFogIn 4s ease forwards 0.6s, forestFogDrift 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes forestFogIn {
+      from { opacity: 0; }
+      to { opacity: 0.85; }
+    }
+
+    @keyframes forestFogDrift {
+      0% { transform: translate(-2%, 0%) scale(1); }
+      100% { transform: translate(2.5%, -1.5%) scale(1.06); }
+    }
+
+    .intro-light-sweep {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 25%, rgba(52, 211, 153, 0.12) 48%, transparent 72%);
+      transform: translateX(-100%);
+      animation: greenLightSweep 6s ease-in-out infinite 1.2s;
+    }
+
+    @keyframes greenLightSweep {
+      0% { transform: translateX(-100%); opacity: 0; }
+      40% { opacity: 0.9; }
+      100% { transform: translateX(100%); opacity: 0; }
+    }
+
+    #intro-particles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .intro-content {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      padding: 2rem;
+      max-width: 920px;
+      pointer-events: none;
+    }
+
+    .intro-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 8vw, 6.4rem);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      background: linear-gradient(180deg, #ffffff 0%, #d7ebe0 48%, #76a58c 80%, #eaf6ef 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 28px rgba(16, 185, 100, 0.55)) drop-shadow(0 8px 28px rgba(0, 0, 0, 0.95));
+      opacity: 0;
+      transform: scale(0.88) translateY(20px);
+      transition: opacity 1.3s ease, transform 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .intro-title.revealed {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .intro-subtitle {
+      font-family: var(--font-tech);
+      font-size: clamp(1rem, 2.4vw, 1.55rem);
+      letter-spacing: 0.36em;
+      color: #5eead4;
+      text-shadow: 0 0 22px rgba(16, 185, 129, 0.8), 0 4px 16px rgba(0, 0, 0, 0.9);
+      margin-top: 0.75rem;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .intro-subtitle.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .intro-college {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      letter-spacing: 0.25em;
+      color: #a7f3d0;
+      margin-top: 0.6rem;
+      text-transform: uppercase;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .intro-college.revealed {
+      opacity: 0.85;
+    }
+
+    #enter-site-btn {
+      pointer-events: auto;
+      margin-top: 2.4rem;
+      padding: 1rem 2.8rem;
+      font-family: var(--font-tech);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: #ecfdf5;
+      background: linear-gradient(135deg, rgba(6, 78, 45, 0.85), rgba(16, 185, 100, 0.45));
+      border: 1.5px solid #34d399;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(16, 185, 100, 0.55), inset 0 0 16px rgba(52, 211, 153, 0.25);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.45s ease;
+    }
+
+    #enter-site-btn.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #enter-site-btn:hover {
+      background: linear-gradient(135deg, rgba(16, 185, 100, 0.75), rgba(6, 95, 55, 0.9));
+      box-shadow: 0 0 42px rgba(52, 211, 153, 0.85);
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    #skip-intro-btn {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      z-index: 6;
+      padding: 0.55rem 1.25rem;
+      font-family: var(--font-tech);
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      color: #a7f3d0;
+      background: rgba(2, 18, 10, 0.75);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    #skip-intro-btn:hover {
+      color: #ffffff;
+      border-color: #6ee7b7;
+      box-shadow: 0 0 16px rgba(52, 211, 153, 0.45);
+    }
+
+    /* =====================================================================
+       2. MAIN WEBSITE ANIMATED BLACK & CRIMSON BACKGROUND
+    ===================================================================== */
+    #crimson-bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .crimson-aura {
+      position: fixed;
+      inset: -20%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 20% 25%, rgba(168, 0, 32, 0.24) 0%, transparent 52%),
+        radial-gradient(ellipse at 80% 75%, rgba(92, 2, 18, 0.3) 0%, transparent 55%);
+      filter: blur(55px);
+      animation: crimsonPulse 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes crimsonPulse {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.75; }
+      50% { transform: translate(2.5%, -2%) scale(1.05); opacity: 1; }
+      100% { transform: translate(-2%, 2%) scale(1.01); opacity: 0.8; }
+    }
+
+    .crimson-grid-pattern {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(220, 20, 60, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(220, 20, 60, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 88%);
+    }
+
+    /* =====================================================================
+       NAVIGATION & SHELL
+    ===================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(6, 3, 5, 0.88);
+      border-bottom: 1px solid rgba(220, 20, 60, 0.35);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.75);
+    }
+
+    .nav-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+
+    .nav-brand-text {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      background: linear-gradient(180deg, #ffffff, #b8c2ce);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-brand-badge {
+      font-family: var(--font-tech);
+      font-size: 0.65rem;
+      padding: 0.22rem 0.58rem;
+      border-radius: 4px;
+      background: rgba(220, 20, 60, 0.18);
+      border: 1px solid rgba(220, 20, 60, 0.55);
+      color: #ff8097;
+      letter-spacing: 0.12em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--silver);
+      font-family: var(--font-tech);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      color: #ffffff;
+      background: rgba(220, 20, 60, 0.18);
+      border-color: rgba(220, 20, 60, 0.6);
+      box-shadow: 0 0 16px rgba(220, 20, 60, 0.3);
+    }
+
+    .nav-btn.admin-pill {
+      border-color: rgba(192, 200, 210, 0.35);
+      color: var(--silver-light);
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(220, 20, 60, 0.5);
+      color: #ffffff;
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       PAGE SECTIONS & GLASSMORPHISM CARDS
+    ===================================================================== */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .page-section {
+      display: none;
+      animation: pageFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .glass-card {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--crimson-border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.75), 0 0 28px rgba(142, 0, 28, 0.14);
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(125deg, rgba(255, 30, 66, 0.6), transparent 45%, rgba(192, 200, 210, 0.35));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-kicker {
+      font-family: var(--font-tech);
+      font-size: 0.82rem;
+      letter-spacing: 0.3em;
+      color: var(--crimson-glow);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      background: linear-gradient(180deg, #ffffff 0%, #d4dce6 58%, #828d9c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+    }
+
+    .section-sub {
+      color: var(--silver);
+      font-size: 1.12rem;
+      max-width: 720px;
+      margin: 0.65rem auto 0;
+      line-height: 1.6;
+    }
+
+    /* =====================================================================
+       BUTTONS (CRIMSON GLOW & METALLIC SILVER)
+    ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.75rem;
+      font-family: var(--font-tech);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .btn-crimson {
+      background: linear-gradient(135deg, #6b0014, #c90028);
+      color: #ffffff;
+      border-color: var(--crimson-glow);
+      box-shadow: 0 0 24px rgba(220, 20, 60, 0.45);
+    }
+
+    .btn-crimson:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 38px rgba(255, 30, 66, 0.78);
+    }
+
+    .btn-silver {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      border-color: rgba(192, 200, 210, 0.42);
+    }
+
+    .btn-silver:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: #ffffff;
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-sm {
+      padding: 0.48rem 0.9rem;
+      font-size: 0.72rem;
+    }
+
+    /* =====================================================================
+       HOME PAGE
+    ===================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 2.25rem;
+      align-items: center;
+      margin-bottom: 3rem;
+    }
+
+    .hero-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-chip {
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-family: var(--font-tech);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      background: rgba(220, 20, 60, 0.16);
+      border: 1px solid rgba(255, 30, 66, 0.5);
+      color: #ff8ea2;
+    }
+
+    .hero-chip.silver {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(192, 200, 210, 0.4);
+      color: var(--silver-light);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 4.9rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: 0.08em;
+      background: linear-gradient(180deg, #ffffff 0%, #dbe2eb 50%, #7d8794 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 26px rgba(220, 20, 60, 0.35));
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-tech);
+      font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+      letter-spacing: 0.24em;
+      color: var(--crimson-glow);
+      margin-top: 0.75rem;
+      text-shadow: 0 0 20px rgba(255, 30, 66, 0.5);
+    }
+
+    .hero-meta {
+      margin-top: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 1.15rem;
+      color: var(--silver-light);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .logo-placeholders-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .placeholder-box {
+      border: 1.5px dashed rgba(220, 20, 60, 0.45);
+      background: rgba(12, 6, 8, 0.75);
+      border-radius: 12px;
+      padding: 1rem 0.75rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 92px;
+      color: var(--silver);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .placeholder-box:hover {
+      border-color: var(--crimson-glow);
+      box-shadow: 0 0 18px rgba(220, 20, 60, 0.25);
+    }
+
+    .placeholder-box .ph-label {
+      font-family: var(--font-tech);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: #ffffff;
+    }
+
+    .placeholder-box .ph-note {
+      font-size: 0.78rem;
+      color: var(--silver-dark);
+      margin-top: 0.25rem;
+    }
+
+    .poster-placeholder {
+      min-height: 410px;
+      border: 2px dashed rgba(220, 20, 60, 0.5);
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(142, 0, 28, 0.26), rgba(43, 2, 10, 0.4), rgba(6, 4, 5, 0.94));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .poster-placeholder h3 {
+      font-family: var(--font-tech);
+      font-size: 1.15rem;
+      letter-spacing: 0.18em;
+      color: #ff859d;
+      margin-bottom: 0.65rem;
+    }
+
+    .poster-placeholder p {
+      color: var(--silver);
+      max-width: 280px;
+      line-height: 1.5;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    /* =====================================================================
+       FEE ANNOUNCEMENT BANNER (CRIMSON & METALLIC SILVER)
+    ===================================================================== */
+    .fee-banner {
+      position: relative;
+      border-radius: 16px;
+      padding: 2rem;
+      margin: 2rem 0;
+      background: linear-gradient(135deg, rgba(79, 3, 17, 0.85), rgba(10, 6, 8, 0.95), rgba(142, 0, 28, 0.75));
+      border: 1.5px solid rgba(255, 30, 66, 0.6);
+      animation: crimsonFeePulse 3.2s ease-in-out infinite;
+      text-align: center;
+    }
+
+    @keyframes crimsonFeePulse {
+      0%, 100% {
+        box-shadow: 0 0 24px rgba(220, 20, 60, 0.35), 0 0 42px rgba(142, 0, 28, 0.25);
+      }
+      50% {
+        box-shadow: 0 0 40px rgba(255, 30, 66, 0.6), 0 0 60px rgba(220, 20, 60, 0.32);
+      }
+    }
+
+    .fee-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .fee-tier {
+      background: rgba(6, 3, 5, 0.88);
+      border-radius: 12px;
+      padding: 1.4rem;
+      border: 1px solid rgba(220, 20, 60, 0.45);
+      box-shadow: inset 0 0 22px rgba(220, 20, 60, 0.12);
+    }
+
+    .fee-tier.silver-tier {
+      border-color: rgba(192, 200, 210, 0.5);
+      box-shadow: inset 0 0 22px rgba(255, 255, 255, 0.06);
+    }
+
+    .fee-amount {
+      font-family: var(--font-tech);
+      font-size: 2.25rem;
+      font-weight: 900;
+      margin-top: 0.35rem;
+      color: #ffffff;
+    }
+
+    /* =====================================================================
+       EVENT CARDS (RED GLOWING BORDERS, EXPANDABLE, 3D HOVER)
+    ===================================================================== */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      perspective: 1200px;
+    }
+
+    .event-card {
+      position: relative;
+      background: linear-gradient(165deg, rgba(22, 7, 11, 0.94), rgba(6, 4, 5, 0.97));
+      border: 1.5px solid rgba(220, 20, 60, 0.45);
+      border-radius: 18px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.8), 0 0 18px rgba(220, 20, 60, 0.18);
+    }
+
+    .event-card:hover {
+      transform: translateY(-10px) rotateX(2.5deg) rotateY(-2.5deg) scale(1.015);
+      border-color: var(--crimson-glow);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.88), 0 0 34px rgba(255, 30, 66, 0.38);
+    }
+
+    .event-icon-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(220, 20, 60, 0.16);
+      border: 1px solid rgba(255, 30, 66, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      margin-bottom: 0.85rem;
+      color: #ff859d;
+    }
+
+    .event-number {
+      font-family: var(--font-tech);
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      color: #ff758f;
+      text-transform: uppercase;
+    }
+
+    .event-name {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin: 0.45rem 0 0.85rem;
+      color: #ffffff;
+    }
+
+    .event-desc {
+      color: var(--silver);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 1.15rem;
+    }
+
+    .event-expandable {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s ease, opacity 0.35s ease;
+      opacity: 0;
+    }
+
+    .event-expandable.open {
+      max-height: 900px;
+      opacity: 1;
+      margin-bottom: 1.25rem;
+    }
+
+    .event-highlights {
+      list-style: none;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .event-highlights li {
+      font-size: 0.96rem;
+      color: var(--silver-light);
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .event-highlights li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--crimson-glow);
+    }
+
+    /* =====================================================================
+       FORMS & REGISTRATION
+    ===================================================================== */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-section-title {
+      grid-column: 1 / -1;
+      font-family: var(--font-tech);
+      font-size: 0.92rem;
+      letter-spacing: 0.18em;
+      color: #ff859d;
+      border-bottom: 1px solid rgba(220, 20, 60, 0.35);
+      padding-bottom: 0.45rem;
+      margin-top: 0.75rem;
+    }
+
+    label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--silver-light);
+      letter-spacing: 0.04em;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.82rem 1rem;
+      background: rgba(8, 5, 7, 0.92);
+      border: 1px solid rgba(192, 200, 210, 0.25);
+      border-radius: 8px;
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 1.02rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--crimson-glow);
+      box-shadow: 0 0 14px rgba(220, 20, 60, 0.32);
+    }
+
+    .radio-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(192, 200, 210, 0.3);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .radio-pill input {
+      accent-color: var(--crimson-glow);
+    }
+
+    .info-notice {
+      padding: 0.85rem 1.1rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(192, 200, 210, 0.35);
+      color: #e2e8f0;
+      font-size: 0.98rem;
+    }
+
+    .error-notice {
+      padding: 0.85rem 1.1rem;
+      border-radius: 8px;
+      background: rgba(220, 20, 60, 0.18);
+      border: 1px solid rgba(255, 30, 66, 0.6);
+      color: #ffc2ce;
+      font-size: 0.98rem;
+    }
+
+    /* =====================================================================
+       OFFICIAL PAYMENT PAGE (CLEAN WHITE QR CARD)
+    ===================================================================== */
+    .payment-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .white-qr-card {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 18px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.88), 0 0 36px rgba(220, 20, 60, 0.35);
+      border: 3px solid var(--crimson);
+    }
+
+    .white-qr-card h3 {
+      font-family: var(--font-tech);
+      font-size: 1.15rem;
+      letter-spacing: 0.16em;
+      color: #7f1d1d;
+      margin-bottom: 0.35rem;
+    }
+
+    .qr-image-frame {
+      margin: 1.25rem auto;
+      width: min(320px, 100%);
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem;
+    }
+
+    .qr-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .upi-detail-box {
+      background: #f3f4f6;
+      border-radius: 10px;
+      padding: 1rem;
+      margin: 1rem 0;
+      text-align: left;
+      color: #111827;
+      font-size: 1rem;
+    }
+
+    .screenshot-preview {
+      margin-top: 0.75rem;
+      max-height: 240px;
+      border-radius: 10px;
+      border: 1px solid rgba(220, 20, 60, 0.4);
+      overflow: hidden;
+      display: none;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 0.5rem;
+      text-align: center;
+    }
+
+    .screenshot-preview img {
+      max-width: 100%;
+      max-height: 210px;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    /* =====================================================================
+       SUCCESS & WHATSAPP
+    ===================================================================== */
+    .whatsapp-card {
+      margin-top: 2rem;
+      padding: 2rem;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(60, 4, 15, 0.85), rgba(10, 6, 8, 0.94));
+      border: 1.5px solid #ff1e42;
+      text-align: center;
+      box-shadow: 0 0 32px rgba(220, 20, 60, 0.35);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #99001d, #dc143c);
+      color: #ffffff;
+      border: 1.5px solid #ff859d;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 1.1rem 2.4rem;
+      box-shadow: 0 0 28px rgba(220, 20, 60, 0.65);
+      animation: waPulse 2.1s ease-in-out infinite;
+    }
+
+    @keyframes waPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 24px rgba(220, 20, 60, 0.55); }
+      50% { transform: scale(1.03); box-shadow: 0 0 40px rgba(255, 30, 66, 0.85); }
+    }
+
+    /* =====================================================================
+       ADMIN DASHBOARD
+    ===================================================================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .stat-card {
+      background: rgba(12, 6, 9, 0.9);
+      border: 1px solid rgba(220, 20, 60, 0.32);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--crimson-glow);
+    }
+
+    .stat-label {
+      font-family: var(--font-tech);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--silver);
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-family: var(--font-tech);
+      font-size: 2rem;
+      font-weight: 800;
+      margin-top: 0.35rem;
+      color: #ffffff;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(220, 20, 60, 0.28);
+      background: rgba(8, 4, 6, 0.9);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1200px;
+    }
+
+    th, td {
+      padding: 0.85rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    th {
+      font-family: var(--font-tech);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: #ff859d;
+      background: rgba(220, 20, 60, 0.1);
+      text-transform: uppercase;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-pending { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .badge-verified, .badge-approved { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+    .badge-rejected { background: rgba(220, 20, 60, 0.24); color: #fda4af; border: 1px solid rgba(255, 30, 66, 0.55); }
+    .badge-neutral { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.4); }
+
+    /* =====================================================================
+       MODALS & TOASTS
+    ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0d0709;
+      border: 1px solid rgba(220, 20, 60, 0.55);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.92);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    #toast-container {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 5000;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .toast {
+      padding: 0.9rem 1.35rem;
+      border-radius: 10px;
+      background: rgba(14, 7, 9, 0.96);
+      border: 1px solid var(--crimson-glow);
+      color: #ffffff;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8);
+      font-weight: 600;
+      animation: pageFadeIn 0.25s ease;
+    }
+
+    .loader-spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid rgba(220, 20, 60, 0.28);
+      background: rgba(5, 2, 3, 0.94);
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--silver);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .payment-layout,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .mobile-menu-toggle {
+        display: inline-block;
+      }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 0.75rem;
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .nav-container {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===================================================================
+       1. CINEMATIC PHOTOREALISTIC EMERALD PYTHON INTRO (GREEN ONLY)
+  ==================================================================== -->
+  <div id="cinematic-intro" aria-label="Slytherin'27 Cinematic Intro">
+    <div class="intro-photo-stage" id="intro-parallax-stage">
+      <img id="intro-snake-photo" src="./assets/emerald-python-intro.jpg" alt="Emerald Green Python" />
+    </div>
+    <div class="intro-vignette"></div>
+    <div class="forest-fog-overlay"></div>
+    <div class="intro-light-sweep"></div>
+    <canvas id="intro-particles"></canvas>
+    <button id="skip-intro-btn" type="button">SKIP INTRO ⟫</button>
+    <div class="intro-content">
+      <h1 id="intro-title" class="intro-title">SLYTHERIN'27</h1>
+      <div id="intro-subtitle" class="intro-subtitle">WIE TECHNICAL EVENTS</div>
+      <div id="intro-college" class="intro-college">Jeppiaar Engineering College • Venue: CSE Lab</div>
+      <button id="enter-site-btn" type="button">ENTER WEBSITE</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       2. MAIN WEBSITE BACKGROUND (PURE BLACK & CRIMSON RED)
+  ==================================================================== -->
+  <div class="crimson-aura"></div>
+  <div class="crimson-grid-pattern"></div>
+  <canvas id="crimson-bg-canvas"></canvas>
+
+  <!-- ===================================================================
+       APPLICATION SHELL
+  ==================================================================== -->
+  <div class="app-shell">
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-brand" onclick="navigateTo('home')">
+          <span class="nav-brand-text">SLYTHERIN'27</span>
+          <span class="nav-brand-badge">WIE TECH</span>
+        </div>
+        <button class="mobile-menu-toggle" type="button" onclick="toggleMobileNav()">☰</button>
+        <div id="nav-links" class="nav-links">
+          <button class="nav-btn active" data-page="home" onclick="navigateTo('home')">HOME</button>
+          <button class="nav-btn" data-page="events" onclick="navigateTo('events')">EVENTS</button>
+          <button class="nav-btn" data-page="register" onclick="navigateTo('register')">REGISTER</button>
+          <button class="nav-btn" data-page="payment" onclick="navigateTo('payment')">PAYMENT</button>
+          <button class="nav-btn admin-pill" data-page="admin" onclick="navigateTo('admin')">ADMIN PORTAL</button>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <div id="supabase-config-banner" class="error-notice" style="display:none; margin-bottom:1.5rem; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
+        <div>
+          <strong>Supabase Configuration Required:</strong> Connect your Supabase Project URL and Anon Key to enable database persistence, storage uploads, and admin authentication.
+        </div>
+        <button class="btn btn-silver btn-sm" type="button" onclick="openConfigModal()">CONFIGURE SUPABASE</button>
+      </div>
+
+      <!-- ===============================================================
+           SECTION A: HOME PAGE
+      ================================================================ -->
+      <section id="page-home" class="page-section active">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-badge-row">
+              <span class="hero-chip">WIE TECHNICAL EVENTS</span>
+              <span class="hero-chip silver">VENUE: CSE LAB</span>
+            </div>
+            <h1 class="hero-title">SLYTHERIN'27</h1>
+            <div class="hero-subtitle">WIE TECHNICAL EVENTS</div>
+            <div class="hero-meta">
+              <span>🏛️ Jeppiaar Engineering College</span>
+              <span>📍 Venue: CSE Lab</span>
+            </div>
+            <p class="section-sub" style="margin-left:0; text-align:left; margin-top:1.25rem;">
+              Step into the crimson arena of logic, speed, and precision. SLYTHERIN'27 presents three flagship technical battles —
+              <strong>Blind Code</strong>, <strong>Code Swap</strong>, and the <strong>Maze Challenge</strong> — hosted by IEEE WIE at Jeppiaar Engineering College.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-crimson" type="button" onclick="navigateTo('register')">REGISTER NOW</button>
+              <button class="btn btn-silver" type="button" onclick="navigateTo('events')">EXPLORE EVENTS</button>
+            </div>
+
+            <div class="logo-placeholders-row">
+              <div class="placeholder-box">
+                <span class="ph-label">COLLEGE LOGO</span>
+                <span class="ph-note">Organizer Asset Slot</span>
+              </div>
+              <div class="placeholder-box">
+                <span class="ph-label">IEEE LOGO</span>
+                <span class="ph-note">Organizer Asset Slot</span>
+              </div>
+              <div class="placeholder-box">
+                <span class="ph-label">WIE LOGO</span>
+                <span class="ph-note">Organizer Asset Slot</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="poster-placeholder">
+              <h3>EVENT POSTER PLACEHOLDER</h3>
+              <p>Official SLYTHERIN'27 Event Poster will be uploaded here by the organizer.</p>
+              <span class="hero-chip" style="margin-top:1rem;">JEPPIAAR ENGINEERING COLLEGE</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fee Announcement -->
+        <div class="fee-banner">
+          <div class="section-kicker" style="color:#ff9eb0;">OFFICIAL REGISTRATION FEE</div>
+          <h2 class="section-title" style="font-size:clamp(1.6rem, 3vw, 2.3rem);">REGISTRATION FEE ANNOUNCEMENT</h2>
+          <p style="color:var(--silver-light); margin-top:0.4rem; font-size:1.05rem;">
+            Fee Basis: <strong id="display-fee-basis-home">PER TEAM</strong>
+          </p>
+          <div class="fee-cards">
+            <div class="fee-tier">
+              <div class="stat-label" style="color:#ff859d;">IEEE MEMBER</div>
+              <div class="fee-amount">₹<span id="display-ieee-fee-home">300</span></div>
+              <p style="color:var(--silver); margin-top:0.35rem;">Requires valid IEEE Membership ID (Admin Verified)</p>
+            </div>
+            <div class="fee-tier silver-tier">
+              <div class="stat-label" style="color:var(--silver-light);">NON-IEEE MEMBER</div>
+              <div class="fee-amount">₹<span id="display-non-ieee-fee-home">400</span></div>
+              <p style="color:var(--silver); margin-top:0.35rem;">Open to all college participants</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- About The Event & Contact Information -->
+        <div class="glass-card">
+          <div class="section-kicker">ABOUT EVENT &amp; CONTACT INFORMATION</div>
+          <h2 class="section-title" style="font-size:2rem; text-align:left;">THE ARENA AT CSE LAB</h2>
+          <div class="about-grid">
+            <div>
+              <h3 style="color:#ff859d; font-family:var(--font-tech); margin-bottom:0.5rem;">01. BLIND &amp; TIMED CODING</h3>
+              <p style="color:var(--silver); line-height:1.6;">Sharpen your accuracy under hidden-screen pressure and rapid 5-minute team handovers in the CSE Lab.</p>
+            </div>
+            <div>
+              <h3 style="color:#ff859d; font-family:var(--font-tech); margin-bottom:0.5rem;">02. DUO TEAMWORK</h3>
+              <p style="color:var(--silver); line-height:1.6;">Register solo or as a duo (max 2 participants including the Team Leader) and battle across all technical rounds.</p>
+            </div>
+            <div>
+              <h3 style="color:#ff859d; font-family:var(--font-tech); margin-bottom:0.5rem;">03. CONTACT INFORMATION</h3>
+              <p style="color:var(--silver); line-height:1.6;">
+                <strong>Host:</strong> IEEE WIE — Jeppiaar Engineering College<br/>
+                <strong>Venue:</strong> CSE Lab<br/>
+                <strong>Official UPI:</strong> vijay937215@okicici (Vijay)
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SECTION B: EVENT DETAILS PAGE
+      ================================================================ -->
+      <section id="page-events" class="page-section">
+        <div class="section-header">
+          <div class="section-kicker">SLYTHERIN'27 WIE TECHNICAL EVENTS</div>
+          <h2 class="section-title">EVENT DETAILS</h2>
+          <p class="section-sub">Three high-stakes programming challenges hosted at Jeppiaar Engineering College — Venue: CSE Lab.</p>
+        </div>
+
+        <div class="events-grid">
+          <!-- EVENT 1: BLIND CODE -->
+          <article class="event-card">
+            <div>
+              <div class="event-icon-badge">⌨️</div>
+              <div class="event-number">EVENT 1 • ROUND 1</div>
+              <h3 class="event-name">BLIND CODE</h3>
+              <p class="event-desc">
+                Blind Code is a competitive programming challenge designed to test coding skills, logical thinking, accuracy and the ability to perform under pressure. Participants write a program while their screens are hidden.
+              </p>
+              <ul class="event-highlights">
+                <li>1 representative per team; chits 1–10 (each appears twice)</li>
+                <li>Hidden screen coding — 10 minutes time limit</li>
+                <li>Fewest errors wins; earlier submission breaks ties</li>
+                <li>10 winners qualify for the next round</li>
+              </ul>
+              <div id="expand-blind-code" class="event-expandable">
+                <h4 style="color:#ff859d; font-family:var(--font-tech); font-size:0.85rem; margin-bottom:0.45rem;">ROUND 1 PROCEDURE:</h4>
+                <ol style="margin-left:1.25rem; color:var(--silver); line-height:1.65; font-size:0.95rem;">
+                  <li>Each team sends one representative.</li>
+                  <li>Participants draw numbered chits from 1 to 10, with each number appearing twice.</li>
+                  <li>Participants drawing the same number compete against each other.</li>
+                  <li>Both receive the same programming question.</li>
+                  <li>Screens remain hidden while coding.</li>
+                  <li>Time limit: 10 minutes.</li>
+                  <li>The participant completing the program with the fewest errors wins.</li>
+                  <li>In case of a tie, the earlier submission gets preference.</li>
+                  <li>Ten winners qualify for the next round.</li>
+                </ol>
+              </div>
+            </div>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+              <button class="btn btn-crimson" type="button" onclick="toggleEventExpand('blind-code', this)">READ MORE</button>
+              <button class="btn btn-silver" type="button" onclick="selectEventAndRegister('Blind Code')">REGISTER</button>
+            </div>
+          </article>
+
+          <!-- EVENT 2: CODE SWAP -->
+          <article class="event-card">
+            <div>
+              <div class="event-icon-badge">🔁</div>
+              <div class="event-number">EVENT 2 • TEAM CHALLENGE</div>
+              <h3 class="event-name">CODE SWAP</h3>
+              <p class="event-desc">
+                A team-based programming challenge testing coding skills, logical thinking, debugging abilities and teamwork.
+              </p>
+              <ul class="event-highlights">
+                <li>2 participants per team; predefined output given</li>
+                <li>5 mins Participant 1 + 5 mins Participant 2 takeover</li>
+                <li>Starting from scratch is prohibited</li>
+                <li>6 teams qualify for the next stage</li>
+              </ul>
+              <div id="expand-code-swap" class="event-expandable">
+                <h4 style="color:#ff859d; font-family:var(--font-tech); font-size:0.85rem; margin-bottom:0.45rem;">PROCEDURE &amp; WINNER SELECTION:</h4>
+                <ol style="margin-left:1.25rem; color:var(--silver); line-height:1.65; font-size:0.95rem; margin-bottom:0.75rem;">
+                  <li>Each team consists of two participants.</li>
+                  <li>Teams receive a predefined output.</li>
+                  <li>They must develop the corresponding program.</li>
+                  <li>Participant 1 gets 5 minutes to write the initial code.</li>
+                  <li>Participant 2 takes over after 5 minutes.</li>
+                  <li>Participant 2 gets another 5 minutes to understand, debug and complete the existing code.</li>
+                  <li>Starting from scratch is prohibited.</li>
+                  <li>Submissions are evaluated based on code correctness and errors.</li>
+                </ol>
+                <p style="color:var(--silver-light); font-size:0.95rem;">
+                  <strong>Winner Selection:</strong> Fewest errors receive preference; shortest completion time breaks ties; six teams qualify for the next stage.
+                </p>
+              </div>
+            </div>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+              <button class="btn btn-crimson" type="button" onclick="toggleEventExpand('code-swap', this)">READ MORE</button>
+              <button class="btn btn-silver" type="button" onclick="selectEventAndRegister('Code Swap')">REGISTER</button>
+            </div>
+          </article>
+
+          <!-- EVENT 3: MAZE CHALLENGE -->
+          <article class="event-card">
+            <div>
+              <div class="event-icon-badge">🧩</div>
+              <div class="event-number">EVENT 3 • 3-LEVEL CHALLENGE</div>
+              <h3 class="event-name">MAZE CHALLENGE</h3>
+              <p class="event-desc">
+                A three-level technical challenge testing programming knowledge, debugging, logical thinking and problem-solving.
+              </p>
+              <ul class="event-highlights">
+                <li>Level 1: Arrange the Code (shuffled C program)</li>
+                <li>Level 2: Debug the Code (3 syntax &amp; logic errors)</li>
+                <li>Level 3: Fill in the Blanks (5 missing C sections)</li>
+                <li>Shortest total completion time wins</li>
+              </ul>
+              <div id="expand-maze-challenge" class="event-expandable">
+                <h4 style="color:#ff859d; font-family:var(--font-tech); font-size:0.85rem; margin-bottom:0.45rem;">LEVELS &amp; RULES:</h4>
+                <p style="color:var(--silver); font-size:0.94rem; line-height:1.55; margin-bottom:0.5rem;">
+                  <strong>Level 1 – Arrange the Code:</strong> Arrange randomly shuffled C program statements in the correct order and produce the expected output.<br/>
+                  <strong>Level 2 – Debug the Code:</strong> Identify and correct three errors, including syntax and logical mistakes.<br/>
+                  <strong>Level 3 – Fill in the Blanks:</strong> Complete five missing code sections in a C program.
+                </p>
+                <ol style="margin-left:1.25rem; color:var(--silver); line-height:1.6; font-size:0.94rem;">
+                  <li>Complete all three levels.</li>
+                  <li>Each level unlocks the next.</li>
+                  <li>Skipping levels is prohibited.</li>
+                  <li>Switching tabs, minimizing or leaving the game page is prohibited.</li>
+                  <li>Participants must work independently.</li>
+                </ol>
+              </div>
+            </div>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+              <button class="btn btn-crimson" type="button" onclick="toggleEventExpand('maze-challenge', this)">READ MORE</button>
+              <button class="btn btn-silver" type="button" onclick="selectEventAndRegister('Maze Challenge')">REGISTER</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SECTION C: PARTICIPANT REGISTRATION PAGE
+      ================================================================ -->
+      <section id="page-register" class="page-section">
+        <div class="section-header">
+          <div class="section-kicker">TEAM ENTRY</div>
+          <h2 class="section-title">PARTICIPANT REGISTRATION</h2>
+          <p class="section-sub">Maximum team size: TWO participants (including the Team Leader).</p>
+        </div>
+
+        <div class="glass-card" style="max-width:880px; margin:0 auto;">
+          <div id="registration-closed-banner" class="error-notice" style="display:none; margin-bottom:1.25rem;">
+            Registrations are currently closed by the organizer.
+          </div>
+
+          <form id="registration-form" novalidate>
+            <div class="form-grid">
+              <div class="form-section-title">TEAM DETAILS</div>
+
+              <div class="form-group">
+                <label for="reg-team-name">1. Team Name *</label>
+                <input type="text" id="reg-team-name" required placeholder="e.g., Crimson Coders" />
+              </div>
+
+              <div class="form-group">
+                <label for="reg-department">2. Department *</label>
+                <input type="text" id="reg-department" required placeholder="e.g., CSE / IT / ECE" />
+              </div>
+
+              <div class="form-group full">
+                <label for="reg-college">3. College Name *</label>
+                <input type="text" id="reg-college" required placeholder="e.g., Jeppiaar Engineering College" />
+              </div>
+
+              <div class="form-group full" id="event-selection-group">
+                <label for="reg-event">Event Selection *</label>
+                <select id="reg-event">
+                  <option value="All Events">All Events (Blind Code, Code Swap &amp; Maze Challenge)</option>
+                  <option value="Blind Code">Event 1 – Blind Code</option>
+                  <option value="Code Swap">Event 2 – Code Swap</option>
+                  <option value="Maze Challenge">Event 3 – Maze Challenge</option>
+                </select>
+              </div>
+
+              <div class="form-section-title">TEAM LEADER</div>
+
+              <div class="form-group">
+                <label for="reg-leader-name">4. Team Leader Name *</label>
+                <input type="text" id="reg-leader-name" required placeholder="Full Name" />
+              </div>
+
+              <div class="form-group">
+                <label for="reg-leader-phone">5. Team Leader Contact Number *</label>
+                <input type="tel" id="reg-leader-phone" required maxlength="10" placeholder="10-digit mobile number" />
+              </div>
+
+              <div class="form-section-title">SECOND MEMBER (Optional if Solo — Max Team Size: 2)</div>
+
+              <div class="form-group">
+                <label for="reg-member-name">6. Member Name</label>
+                <input type="text" id="reg-member-name" placeholder="Leave blank if solo participant" />
+              </div>
+
+              <div class="form-group">
+                <label for="reg-member-phone">7. Member Contact Number</label>
+                <input type="tel" id="reg-member-phone" maxlength="10" placeholder="10-digit mobile number" />
+              </div>
+
+              <div class="form-section-title">IEEE MEMBERSHIP</div>
+
+              <div class="form-group full">
+                <label>ARE YOU AN IEEE MEMBER? *</label>
+                <div class="radio-row">
+                  <label class="radio-pill">
+                    <input type="radio" name="is_ieee_member" value="yes" /> YES
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="is_ieee_member" value="no" checked /> NO
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group full" id="ieee-id-container" style="display:none;">
+                <label for="reg-ieee-id">IEEE Membership ID *</label>
+                <input type="text" id="reg-ieee-id" placeholder="Enter your official IEEE Membership ID" />
+                <div class="info-notice" style="margin-top:0.5rem;">
+                  ℹ️ IEEE membership verification pending: Admin will verify your submitted IEEE Membership ID before final approval.
+                </div>
+              </div>
+
+              <div class="form-group full">
+                <div class="fee-banner" style="margin:0.5rem 0 0; padding:1.35rem;">
+                  <div class="stat-label" style="color:var(--silver-light);">TOTAL REGISTRATION FEE</div>
+                  <div style="font-family:var(--font-tech); font-size:2.1rem; font-weight:900; color:#ffffff; margin:0.35rem 0;">
+                    ₹<span id="live-calculated-fee">400</span>
+                  </div>
+                  <div id="live-fee-breakdown" style="color:var(--silver); font-size:0.98rem;">
+                    Non-IEEE Member • Fee Basis: Per Team
+                  </div>
+                </div>
+              </div>
+
+              <div id="reg-form-error" class="form-group full error-notice" style="display:none;"></div>
+
+              <div class="form-group full" style="margin-top:0.75rem;">
+                <button class="btn btn-crimson" type="submit" style="width:100%; padding:1.05rem;">
+                  PROCEED TO OFFICIAL PAYMENT ⟫
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SECTION D: OFFICIAL PAYMENT PAGE
+      ================================================================ -->
+      <section id="page-payment" class="page-section">
+        <div class="section-header">
+          <div class="section-kicker">OFFICIAL UPI CHECKOUT</div>
+          <h2 class="section-title">OFFICIAL EVENT PAYMENT</h2>
+          <p class="section-sub">SCAN TO PAY — Transfer the exact amount and upload your payment screenshot.</p>
+        </div>
+
+        <div id="payment-missing-draft" class="error-notice" style="display:none; max-width:760px; margin:0 auto 1.5rem; text-align:center;">
+          Please fill out your Team Registration details first so we can calculate your exact fee.
+          <div style="margin-top:0.75rem;">
+            <button class="btn btn-crimson btn-sm" type="button" onclick="navigateTo('register')">GO TO REGISTRATION</button>
+          </div>
+        </div>
+
+        <div class="payment-layout">
+          <div class="white-qr-card">
+            <h3>SCAN TO PAY</h3>
+            <p style="font-weight:700; color:#991b1b; letter-spacing:0.12em; font-size:0.92rem;">OFFICIAL VIJAY UPI QR</p>
+
+            <div class="qr-image-frame">
+              <img id="official-qr-img" src="./assets/vijay-upi-qr.png" alt="Official Vijay UPI QR Code" onerror="handleQrMissing(this)" />
+            </div>
+            <div id="qr-missing-notice" style="display:none; background:#fef2f2; border:1px solid #ef4444; color:#991b1b; padding:0.75rem; border-radius:8px; font-size:0.88rem; margin-bottom:0.75rem;">
+              <strong>QR Image Not Found:</strong> Place your exact original Vijay UPI QR image at <code>./assets/vijay-upi-qr.png</code> or upload it in Admin Dashboard &rarr; Event Settings.
+            </div>
+
+            <div class="upi-detail-box">
+              <div><strong>Account Name:</strong> Vijay</div>
+              <div><strong>UPI ID:</strong> <span id="upi-id-text">vijay937215@okicici</span></div>
+              <div><strong>Payment Amount:</strong> <span style="color:#b91c1c; font-weight:800; font-size:1.2rem;">₹<span id="payment-amount-display">400</span></span></div>
+            </div>
+
+            <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+              <button class="btn btn-crimson btn-sm" type="button" onclick="copyUpiId()">COPY UPI ID</button>
+              <button class="btn btn-silver btn-sm" style="color:#111827; border-color:#9ca3af;" type="button" onclick="downloadOfficialQr()">DOWNLOAD QR</button>
+            </div>
+
+            <div style="margin-top:1.25rem; text-align:left; font-size:0.92rem; color:#374151; border-top:1px solid #e5e7eb; padding-top:0.85rem;">
+              <strong>PAYMENT INSTRUCTIONS:</strong>
+              <ol style="margin-left:1.2rem; margin-top:0.35rem; line-height:1.55;">
+                <li>Scan the official QR code above using any UPI app (GPay, PhonePe, Paytm, BHIM).</li>
+                <li>Verify Account Name <strong>Vijay</strong> and UPI ID <strong>vijay937215@okicici</strong>.</li>
+                <li>Pay the exact amount: <strong>₹<span id="payment-amount-instr">400</span></strong>.</li>
+                <li>Enter your Transaction ID / UTR Number and upload the payment screenshot.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h3 style="font-family:var(--font-tech); color:#ff859d; letter-spacing:0.12em; margin-bottom:1rem;">
+              PAYMENT SUBMISSION
+            </h3>
+            <div id="payment-team-summary" class="info-notice" style="margin-bottom:1.25rem;">
+              Team: <strong id="pay-sum-team">—</strong> | IEEE: <strong id="pay-sum-ieee">—</strong> | Total: <strong>₹<span id="pay-sum-amount">400</span></strong>
+            </div>
+
+            <form id="payment-form" novalidate>
+              <div class="form-group" style="margin-bottom:1.15rem;">
+                <label for="pay-utr">1. Transaction ID / UTR Number *</label>
+                <input type="text" id="pay-utr" required placeholder="e.g., 435819204512" />
+              </div>
+
+              <div class="form-group" style="margin-bottom:1.15rem;">
+                <label for="pay-screenshot">2. Payment Screenshot (JPG, JPEG, PNG, PDF) *</label>
+                <input type="file" id="pay-screenshot" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" required />
+                <div id="screenshot-preview-box" class="screenshot-preview"></div>
+              </div>
+
+              <div id="pay-form-error" class="error-notice" style="display:none; margin-bottom:1rem;"></div>
+
+              <button id="submit-payment-btn" class="btn btn-crimson" type="submit" style="width:100%; padding:1rem;">
+                SUBMIT PAYMENT
+              </button>
+              <p style="color:var(--silver); font-size:0.88rem; margin-top:0.75rem; text-align:center;">
+                Initial Payment Status: <strong>PENDING VERIFICATION</strong> (Only admin can verify payment).
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SECTION E: REGISTRATION SUCCESS PAGE
+      ================================================================ -->
+      <section id="page-success" class="page-section">
+        <div class="glass-card" style="max-width:820px; margin:0 auto; text-align:center;">
+          <div class="section-kicker">CONFIRMATION</div>
+          <h2 class="section-title" style="font-size:2.2rem;">REGISTRATION SUBMITTED SUCCESSFULLY!</h2>
+          <p class="info-notice" style="margin:1.25rem auto; max-width:560px;">
+            Your registration has been submitted and is waiting for admin verification.
+          </p>
+
+          <div style="text-align:left; background:rgba(8,4,6,0.88); border:1px solid rgba(220,20,60,0.4); border-radius:12px; padding:1.5rem; margin-top:1.25rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem;">
+            <div><span class="stat-label">REGISTRATION ID</span><div id="suc-reg-id" style="font-family:var(--font-tech); font-size:1.2rem; color:#ff859d; font-weight:800;">—</div></div>
+            <div><span class="stat-label">TEAM NAME</span><div id="suc-team-name" style="font-size:1.1rem; font-weight:700;">—</div></div>
+            <div><span class="stat-label">COLLEGE</span><div id="suc-college" style="font-size:1.05rem;">—</div></div>
+            <div><span class="stat-label">DEPARTMENT</span><div id="suc-dept" style="font-size:1.05rem;">—</div></div>
+            <div><span class="stat-label">IEEE VERIFICATION STATUS</span><div id="suc-ieee" style="font-size:1.05rem;">—</div></div>
+            <div><span class="stat-label">PAYMENT STATUS</span><div><span class="badge badge-pending">PENDING VERIFICATION</span></div></div>
+            <div><span class="stat-label">REGISTRATION STATUS</span><div><span class="badge badge-pending">PENDING VERIFICATION</span></div></div>
+          </div>
+
+          <div class="whatsapp-card">
+            <h3 style="font-family:var(--font-tech); font-size:1.3rem; letter-spacing:0.15em; color:#ffffff;">
+              OFFICIAL WHATSAPP GROUP
+            </h3>
+            <p style="color:#f1f5f9; margin:0.75rem auto 1.5rem; max-width:540px; font-size:1.05rem;">
+              Join the official WhatsApp group for important announcements and event updates.
+            </p>
+            <a id="whatsapp-join-link" href="https://chat.whatsapp.com/ILuM1YVqMO0w0dDFixKCF" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              JOIN WHATSAPP GROUP
+            </a>
+          </div>
+
+          <div style="margin-top:1.75rem;">
+            <button class="btn btn-silver" type="button" onclick="navigateTo('home')">RETURN TO HOME</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SECTION F: ADMIN PORTAL (LOGIN + SECURE DASHBOARD)
+      ================================================================ -->
+      <section id="page-admin" class="page-section">
+        <div id="admin-login-view" class="glass-card" style="max-width:460px; margin:2rem auto;">
+          <div class="section-kicker">AUTHORIZED ADMINISTRATORS ONLY</div>
+          <h2 class="section-title" style="font-size:1.9rem; text-align:left; margin-bottom:1rem;">ADMIN LOGIN</h2>
+          <form id="admin-login-form">
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label for="admin-email">Admin Email</label>
+              <input type="email" id="admin-email" required placeholder="admin@jeppiaar.edu" />
+            </div>
+            <div class="form-group" style="margin-bottom:1.25rem;">
+              <label for="admin-password">Password</label>
+              <input type="password" id="admin-password" required placeholder="••••••••" />
+            </div>
+            <div id="admin-login-error" class="error-notice" style="display:none; margin-bottom:1rem;"></div>
+            <button id="admin-login-btn" class="btn btn-crimson" type="submit" style="width:100%;">SIGN IN TO DASHBOARD</button>
+          </form>
+        </div>
+
+        <div id="admin-dashboard-view" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem;">
+            <div>
+              <div class="section-kicker">SLYTHERIN'27 CONTROL CENTER</div>
+              <h2 class="section-title" style="font-size:2.1rem; text-align:left;">ADMIN DASHBOARD</h2>
+            </div>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+              <button class="btn btn-crimson btn-sm" type="button" onclick="loadAdminRegistrations()">↻ REFRESH</button>
+              <button class="btn btn-silver btn-sm" type="button" onclick="exportRegistrationsCsv()">⬇ CSV EXPORT</button>
+              <button class="btn btn-silver btn-sm" type="button" onclick="adminSignOut()">SIGN OUT</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-label">Total Registrations</div><div id="st-total" class="stat-value">0</div></div>
+            <div class="stat-card"><div class="stat-label">Pending Registrations</div><div id="st-pending" class="stat-value" style="color:#fcd34d;">0</div></div>
+            <div class="stat-card"><div class="stat-label">Approved Registrations</div><div id="st-approved" class="stat-value" style="color:#6ee7b7;">0</div></div>
+            <div class="stat-card"><div class="stat-label">Rejected Registrations</div><div id="st-rejected" class="stat-value" style="color:#fda4af;">0</div></div>
+            <div class="stat-card"><div class="stat-label">IEEE Members</div><div id="st-ieee" class="stat-value">0</div></div>
+            <div class="stat-card"><div class="stat-label">Non-IEEE Members</div><div id="st-non-ieee" class="stat-value">0</div></div>
+            <div class="stat-card"><div class="stat-label">Payment Verified</div><div id="st-pay-verified" class="stat-value" style="color:#6ee7b7;">0</div></div>
+            <div class="stat-card"><div class="stat-label">Payment Pending</div><div id="st-pay-pending" class="stat-value" style="color:#fcd34d;">0</div></div>
+          </div>
+
+          <div class="admin-tabs">
+            <button class="btn btn-crimson btn-sm admin-tab-btn" data-tab="all" onclick="switchAdminTab('all')">ALL REGISTRATIONS</button>
+            <button class="btn btn-silver btn-sm admin-tab-btn" data-tab="approved" onclick="switchAdminTab('approved')">APPROVED</button>
+            <button class="btn btn-silver btn-sm admin-tab-btn" data-tab="rejected" onclick="switchAdminTab('rejected')">REJECTED</button>
+            <button class="btn btn-silver btn-sm admin-tab-btn" data-tab="settings" onclick="switchAdminTab('settings')">⚙ EVENT SETTINGS</button>
+          </div>
+
+          <div id="admin-registrations-panel">
+            <div class="filter-bar">
+              <input type="text" id="flt-search" placeholder="Search team, college, or ID..." oninput="renderAdminTable()" />
+              <select id="flt-dept" onchange="renderAdminTable()">
+                <option value="">All Departments</option>
+              </select>
+              <select id="flt-ieee" onchange="renderAdminTable()">
+                <option value="">IEEE &amp; Non-IEEE</option>
+                <option value="yes">IEEE Members Only</option>
+                <option value="no">Non-IEEE Only</option>
+              </select>
+              <select id="flt-pay" onchange="renderAdminTable()">
+                <option value="">All Payment Statuses</option>
+                <option value="Pending Verification">Pending Verification</option>
+                <option value="Verified">Verified</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+              <select id="flt-reg" onchange="renderAdminTable()">
+                <option value="">All Reg Statuses</option>
+                <option value="Pending Verification">Pending Verification</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Registration ID</th>
+                    <th>Team Name</th>
+                    <th>Department</th>
+                    <th>College</th>
+                    <th>Leader Name</th>
+                    <th>Leader Contact</th>
+                    <th>Member Name</th>
+                    <th>Member Contact</th>
+                    <th>IEEE Status</th>
+                    <th>IEEE ID</th>
+                    <th>Amount</th>
+                    <th>Transaction ID</th>
+                    <th>Screenshot</th>
+                    <th>Date</th>
+                    <th>Reg Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-table-body">
+                  <tr><td colspan="16" style="text-align:center; padding:2rem; color:var(--silver);">Loading registrations...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="admin-settings-panel" class="glass-card" style="display:none; max-width:780px;">
+            <h3 style="font-family:var(--font-tech); color:#ff859d; margin-bottom:1.25rem;">EVENT CONFIGURATION</h3>
+            <form id="admin-settings-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="set-ieee-fee">IEEE Member Fee (₹)</label>
+                  <input type="number" id="set-ieee-fee" min="0" required />
+                </div>
+                <div class="form-group">
+                  <label for="set-non-ieee-fee">Non-IEEE Member Fee (₹)</label>
+                  <input type="number" id="set-non-ieee-fee" min="0" required />
+                </div>
+                <div class="form-group">
+                  <label for="set-fee-basis">Fee Basis</label>
+                  <select id="set-fee-basis">
+                    <option value="per_team">Per Team</option>
+                    <option value="per_person">Per Participant</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="set-reg-enabled">Registration Status</label>
+                  <select id="set-reg-enabled">
+                    <option value="true">Open (Accepting Registrations)</option>
+                    <option value="false">Closed</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="set-allow-event-sel">Individual Event Selection</label>
+                  <select id="set-allow-event-sel">
+                    <option value="true">Enabled (Teams choose event)</option>
+                    <option value="false">Disabled (All Events)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="set-whatsapp">Official WhatsApp Group Link</label>
+                  <input type="url" id="set-whatsapp" required />
+                </div>
+                <div class="form-group full">
+                  <label for="set-qr-file">Update Official Payment QR Image (Supabase Storage)</label>
+                  <input type="file" id="set-qr-file" accept=".png,.jpg,.jpeg,.webp" />
+                  <small style="color:var(--silver);">Current QR URL: <span id="current-qr-url-text">./assets/vijay-upi-qr.png</span></small>
+                </div>
+                <div class="form-group full">
+                  <button class="btn btn-crimson" type="submit">SAVE SETTINGS TO SUPABASE</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <strong>SLYTHERIN'27</strong> &bull; WIE TECHNICAL EVENTS &bull; JEPPIAAR ENGINEERING COLLEGE &bull; VENUE: CSE LAB
+    </footer>
+  </div>
+
+  <!-- MODALS -->
+  <div id="admin-detail-modal" class="modal-backdrop">
+    <div class="modal-panel">
+      <button class="modal-close" type="button" onclick="closeModal('admin-detail-modal')">✕</button>
+      <div id="admin-detail-body"></div>
+    </div>
+  </div>
+
+  <div id="config-modal" class="modal-backdrop">
+    <div class="modal-panel" style="max-width:520px;">
+      <button class="modal-close" type="button" onclick="closeModal('config-modal')">✕</button>
+      <h3 style="font-family:var(--font-tech); color:#ff859d; margin-bottom:0.75rem;">CONNECT SUPABASE</h3>
+      <p style="color:var(--silver); margin-bottom:1rem; font-size:0.95rem;">
+        Enter your Supabase Project URL and public Anon Key. (Never enter your service-role key here.)
+      </p>
+      <div class="form-group" style="margin-bottom:0.85rem;">
+        <label for="cfg-url">Supabase Project URL</label>
+        <input type="url" id="cfg-url" placeholder="https://your-project.supabase.co" />
+      </div>
+      <div class="form-group" style="margin-bottom:1.25rem;">
+        <label for="cfg-key">Supabase Anon Key</label>
+        <input type="text" id="cfg-key" placeholder="eyJhbGciOi..." />
+      </div>
+      <button class="btn btn-crimson" type="button" style="width:100%;" onclick="saveRuntimeSupabaseConfig()">SAVE &amp; CONNECT</button>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script>
+    /* ===================================================================
+       1. SUPABASE CONFIGURATION
+    ==================================================================== */
+    const DEFAULT_SUPABASE_URL = 'YOUR_SUPABASE_URL';
+    const DEFAULT_SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+
+    const SUPABASE_URL = localStorage.getItem('sly27_sb_url') || DEFAULT_SUPABASE_URL;
+    const SUPABASE_ANON_KEY = localStorage.getItem('sly27_sb_key') || DEFAULT_SUPABASE_ANON_KEY;
+
+    let sbClient = null;
+    const isSupabaseConfigured =
+      SUPABASE_URL &&
+      SUPABASE_ANON_KEY &&
+      !SUPABASE_URL.includes('YOUR_SUPABASE_URL') &&
+      !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY');
+
+    if (isSupabaseConfigured && window.supabase) {
+      sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    } else {
+      document.getElementById('supabase-config-banner').style.display = 'flex';
+    }
+
+    function openConfigModal() {
+      document.getElementById('cfg-url').value = isSupabaseConfigured ? SUPABASE_URL : '';
+      document.getElementById('cfg-key').value = isSupabaseConfigured ? SUPABASE_ANON_KEY : '';
+      document.getElementById('config-modal').classList.add('open');
+    }
+
+    function saveRuntimeSupabaseConfig() {
+      const url = document.getElementById('cfg-url').value.trim();
+      const key = document.getElementById('cfg-key').value.trim();
+      if (!url || !key) {
+        showToast('Please enter both Supabase URL and Anon Key.');
+        return;
+      }
+      localStorage.setItem('sly27_sb_url', url);
+      localStorage.setItem('sly27_sb_key', key);
+      location.reload();
+    }
+
+    /* ===================================================================
+       2. GLOBAL STATE & EVENT SETTINGS
+    ==================================================================== */
+    let eventSettings = {
+      ieee_fee: 300,
+      non_ieee_fee: 400,
+      fee_basis: 'per_team',
+      allow_event_selection: true,
+      payment_qr_url: './assets/vijay-upi-qr.png',
+      whatsapp_link: 'https://chat.whatsapp.com/ILuM1YVqMO0w0dDFixKCF',
+      registration_enabled: true
+    };
+
+    let registrationDraft = null;
+    let adminRegistrations = [];
+    let currentAdminTab = 'all';
+
+    async function loadEventSettings() {
+      if (!sbClient) {
+        applySettingsToUI();
+        return;
+      }
+      try {
+        const { data, error } = await sbClient
+          .from('event_settings')
+          .select('*')
+          .eq('id', 1)
+          .single();
+        if (!error && data) {
+          eventSettings = { ...eventSettings, ...data };
+        }
+      } catch (err) {
+        console.warn('Using default event settings:', err);
+      }
+      applySettingsToUI();
+    }
+
+    function applySettingsToUI() {
+      document.getElementById('display-ieee-fee-home').textContent = eventSettings.ieee_fee;
+      document.getElementById('display-non-ieee-fee-home').textContent = eventSettings.non_ieee_fee;
+      document.getElementById('display-fee-basis-home').textContent =
+        eventSettings.fee_basis === 'per_person' ? 'PER PARTICIPANT' : 'PER TEAM';
+
+      document.getElementById('event-selection-group').style.display =
+        eventSettings.allow_event_selection ? 'flex' : 'none';
+      document.getElementById('registration-closed-banner').style.display =
+        eventSettings.registration_enabled ? 'none' : 'block';
+
+      if (eventSettings.payment_qr_url) {
+        document.getElementById('official-qr-img').src = eventSettings.payment_qr_url;
+      }
+      if (eventSettings.whatsapp_link) {
+        document.getElementById('whatsapp-join-link').href = eventSettings.whatsapp_link;
+      }
+
+      document.getElementById('set-ieee-fee').value = eventSettings.ieee_fee;
+      document.getElementById('set-non-ieee-fee').value = eventSettings.non_ieee_fee;
+      document.getElementById('set-fee-basis').value = eventSettings.fee_basis;
+      document.getElementById('set-reg-enabled').value = String(eventSettings.registration_enabled);
+      document.getElementById('set-allow-event-sel').value = String(eventSettings.allow_event_selection);
+      document.getElementById('set-whatsapp').value = eventSettings.whatsapp_link;
+      document.getElementById('current-qr-url-text').textContent = eventSettings.payment_qr_url;
+
+      updateLiveFeeCalculation();
+    }
+
+    /* ===================================================================
+       3. PHOTOREALISTIC CINEMATIC SNAKE INTRO (GREEN ONLY, 5-8s)
+    ==================================================================== */
+    (function initCinematicPhotoIntro() {
+      const introEl = document.getElementById('cinematic-intro');
+      const parallaxStage = document.getElementById('intro-parallax-stage');
+      const canvas = document.getElementById('intro-particles');
+      const ctx = canvas.getContext('2d');
+      const titleEl = document.getElementById('intro-title');
+      const subEl = document.getElementById('intro-subtitle');
+      const colEl = document.getElementById('intro-college');
+      const enterBtn = document.getElementById('enter-site-btn');
+      const skipBtn = document.getElementById('skip-intro-btn');
+
+      let introActive = true;
+      let animFrameId = null;
+
+      function finishIntro() {
+        if (!introActive) return;
+        introActive = false;
+        introEl.classList.add('hidden');
+        setTimeout(() => {
+          if (animFrameId) cancelAnimationFrame(animFrameId);
+        }, 1000);
+      }
+
+      skipBtn.addEventListener('click', finishIntro);
+      enterBtn.addEventListener('click', finishIntro);
+
+      // Scene 5 & 6 Text Reveals (5-8s total)
+      setTimeout(() => titleEl.classList.add('revealed'), 3200);
+      setTimeout(() => subEl.classList.add('revealed'), 4000);
+      setTimeout(() => colEl.classList.add('revealed'), 4600);
+      setTimeout(() => enterBtn.classList.add('revealed'), 5300);
+
+      // Subtle depth/parallax movement on pointer move
+      introEl.addEventListener('mousemove', (e) => {
+        if (!introActive) return;
+        const dx = (e.clientX / window.innerWidth - 0.5) * -18;
+        const dy = (e.clientY / window.innerHeight - 0.5) * -14;
+        parallaxStage.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+      });
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const spores = Array.from({ length: 46 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: -0.2 - Math.random() * 0.45,
+        r: 1 + Math.random() * 2.2,
+        alpha: 0.25 + Math.random() * 0.55
+      }));
+
+      function drawSpores() {
+        if (!introActive) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const s of spores) {
+          s.x += s.vx;
+          s.y += s.vy;
+          if (s.y < -10) { s.y = canvas.height + 10; s.x = Math.random() * canvas.width; }
+          if (s.x < -10) s.x = canvas.width + 10;
+          if (s.x > canvas.width + 10) s.x = -10;
+
+          ctx.fillStyle = `rgba(52, 211, 153, ${s.alpha})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        animFrameId = requestAnimationFrame(drawSpores);
+      }
+      animFrameId = requestAnimationFrame(drawSpores);
+    })();
+
+    /* ===================================================================
+       4. MAIN WEBSITE CRIMSON PARTICLE CANVAS (NO GREEN)
+    ==================================================================== */
+    (function initCrimsonParticles() {
+      const canvas = document.getElementById('crimson-bg-canvas');
+      const ctx = canvas.getContext('2d');
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const embers = Array.from({ length: 48 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: -0.25 - Math.random() * 0.55,
+        r: 1 + Math.random() * 2.4,
+        silver: Math.random() > 0.78
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const e of embers) {
+          e.x += e.vx;
+          e.y += e.vy;
+          if (e.y < -10) { e.y = canvas.height + 10; e.x = Math.random() * canvas.width; }
+          if (e.x < -10) e.x = canvas.width + 10;
+          if (e.x > canvas.width + 10) e.x = -10;
+
+          ctx.fillStyle = e.silver ? 'rgba(226, 232, 240, 0.28)' : 'rgba(255, 30, 66, 0.42)';
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    })();
+
+    /* ===================================================================
+       5. NAVIGATION & EVENT EXPANDABLE CARDS
+    ==================================================================== */
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-section').forEach((sec) => sec.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.page === pageId);
+      });
+
+      document.getElementById('nav-links').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (pageId === 'payment') populatePaymentPage();
+      if (pageId === 'admin') checkAdminSession();
+    }
+
+    function toggleMobileNav() {
+      document.getElementById('nav-links').classList.toggle('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function toggleEventExpand(key, btnEl) {
+      const box = document.getElementById('expand-' + key);
+      if (!box) return;
+      const isOpen = box.classList.toggle('open');
+      btnEl.textContent = isOpen ? 'SHOW LESS' : 'READ MORE';
+    }
+
+    function selectEventAndRegister(eventName) {
+      const sel = document.getElementById('reg-event');
+      if (sel) sel.value = eventName;
+      navigateTo('register');
+    }
+
+    /* ===================================================================
+       6. PARTICIPANT REGISTRATION & FEE CALCULATION
+    ==================================================================== */
+    function getParticipantCountFromForm() {
+      return document.getElementById('reg-member-name').value.trim().length > 0 ? 2 : 1;
+    }
+
+    function calculateRegistrationFee(isIeee, participantCount) {
+      const base = isIeee ? Number(eventSettings.ieee_fee) : Number(eventSettings.non_ieee_fee);
+      return eventSettings.fee_basis === 'per_person' ? base * participantCount : base;
+    }
+
+    function updateLiveFeeCalculation() {
+      const isIeee = document.querySelector('input[name="is_ieee_member"]:checked')?.value === 'yes';
+      const count = getParticipantCountFromForm();
+      const total = calculateRegistrationFee(isIeee, count);
+      document.getElementById('live-calculated-fee').textContent = total;
+      const basisLabel = eventSettings.fee_basis === 'per_person'
+        ? `Per Participant (${count} participant${count > 1 ? 's' : ''})`
+        : 'Per Team';
+      document.getElementById('live-fee-breakdown').textContent =
+        `${isIeee ? 'IEEE Member' : 'Non-IEEE Member'} • Fee Basis: ${basisLabel}`;
+    }
+
+    document.querySelectorAll('input[name="is_ieee_member"]').forEach((radio) => {
+      radio.addEventListener('change', (e) => {
+        const show = e.target.value === 'yes';
+        document.getElementById('ieee-id-container').style.display = show ? 'flex' : 'none';
+        updateLiveFeeCalculation();
+      });
+    });
+
+    document.getElementById('reg-member-name').addEventListener('input', updateLiveFeeCalculation);
+
+    function isValidMobile(num) {
+      return /^[6-9]\d{9}$/.test(num);
+    }
+
+    document.getElementById('registration-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('reg-form-error');
+      errBox.style.display = 'none';
+
+      if (!eventSettings.registration_enabled) {
+        errBox.textContent = 'Registrations are currently closed by the organizer.';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      const teamName = document.getElementById('reg-team-name').value.trim();
+      const department = document.getElementById('reg-department').value.trim();
+      const collegeName = document.getElementById('reg-college').value.trim();
+      const leaderName = document.getElementById('reg-leader-name').value.trim();
+      const leaderPhone = document.getElementById('reg-leader-phone').value.trim();
+      const memberName = document.getElementById('reg-member-name').value.trim();
+      const memberPhone = document.getElementById('reg-member-phone').value.trim();
+      const selectedEvent = eventSettings.allow_event_selection
+        ? document.getElementById('reg-event').value
+        : 'All Events';
+      const isIeee = document.querySelector('input[name="is_ieee_member"]:checked')?.value === 'yes';
+      const ieeeId = document.getElementById('reg-ieee-id').value.trim();
+
+      if (!teamName || !department || !collegeName || !leaderName || !leaderPhone) {
+        errBox.textContent = 'Please fill in all required Team and Team Leader fields.';
+        errBox.style.display = 'block';
+        return;
+      }
+      if (!isValidMobile(leaderPhone)) {
+        errBox.textContent = 'Please enter a valid 10-digit Team Leader contact number.';
+        errBox.style.display = 'block';
+        return;
+      }
+      if ((memberName && !memberPhone) || (!memberName && memberPhone)) {
+        errBox.textContent = 'If adding a second member, please provide both Member Name and Member Contact Number.';
+        errBox.style.display = 'block';
+        return;
+      }
+      if (memberPhone && !isValidMobile(memberPhone)) {
+        errBox.textContent = 'Please enter a valid 10-digit Second Member contact number.';
+        errBox.style.display = 'block';
+        return;
+      }
+      if (isIeee && !ieeeId) {
+        errBox.textContent = 'IEEE Membership ID is compulsory when selecting YES.';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      const count = memberName ? 2 : 1;
+      registrationDraft = {
+        team_name: teamName,
+        department,
+        college_name: collegeName,
+        leader_name: leaderName,
+        leader_phone: leaderPhone,
+        member_name: memberName || null,
+        member_phone: memberPhone || null,
+        selected_event: selectedEvent,
+        is_ieee_member: isIeee,
+        ieee_membership_id: isIeee ? ieeeId : null,
+        payment_amount: calculateRegistrationFee(isIeee, count)
+      };
+
+      navigateTo('payment');
+    });
+
+    /* ===================================================================
+       7. OFFICIAL PAYMENT PAGE & SUBMISSION
+    ==================================================================== */
+    function populatePaymentPage() {
+      const missingBanner = document.getElementById('payment-missing-draft');
+      if (!registrationDraft) {
+        missingBanner.style.display = 'block';
+        document.getElementById('payment-amount-display').textContent = eventSettings.non_ieee_fee;
+        document.getElementById('payment-amount-instr').textContent = eventSettings.non_ieee_fee;
+        document.getElementById('pay-sum-team').textContent = '—';
+        document.getElementById('pay-sum-ieee').textContent = '—';
+        document.getElementById('pay-sum-amount').textContent = eventSettings.non_ieee_fee;
+        return;
+      }
+      missingBanner.style.display = 'none';
+      document.getElementById('payment-amount-display').textContent = registrationDraft.payment_amount;
+      document.getElementById('payment-amount-instr').textContent = registrationDraft.payment_amount;
+      document.getElementById('pay-sum-team').textContent = registrationDraft.team_name;
+      document.getElementById('pay-sum-ieee').textContent = registrationDraft.is_ieee_member ? 'YES (Pending Verification)' : 'NO';
+      document.getElementById('pay-sum-amount').textContent = registrationDraft.payment_amount;
+    }
+
+    function handleQrMissing(imgEl) {
+      imgEl.style.display = 'none';
+      document.getElementById('qr-missing-notice').style.display = 'block';
+    }
+
+    function copyUpiId() {
+      navigator.clipboard.writeText('vijay937215@okicici')
+        .then(() => showToast('UPI ID copied: vijay937215@okicici'))
+        .catch(() => showToast('UPI ID: vijay937215@okicici'));
+    }
+
+    function downloadOfficialQr() {
+      const img = document.getElementById('official-qr-img');
+      if (!img.src || img.style.display === 'none') {
+        showToast('Official QR image is not loaded yet.');
+        return;
+      }
+      const a = document.createElement('a');
+      a.href = img.src;
+      a.download = 'SLYTHERIN27-Vijay-UPI-QR.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    document.getElementById('pay-screenshot').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      const preview = document.getElementById('screenshot-preview-box');
+      preview.innerHTML = '';
+      preview.style.display = 'none';
+
+      if (!file) return;
+      const allowed = ['image/jpeg', 'image/png', 'application/pdf'];
+      if (!allowed.includes(file.type)) {
+        showToast('Only JPG, JPEG, PNG, and PDF files are allowed.');
+        e.target.value = '';
+        return;
+      }
+
+      preview.style.display = 'block';
+      if (file.type === 'application/pdf') {
+        preview.innerHTML = `<div style="padding:1rem; color:#fda4af;">📄 PDF Selected: <strong>${escapeHtml(file.name)}</strong> (${(file.size / 1024).toFixed(1)} KB)</div>`;
+      } else {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          preview.innerHTML = `<img src="${ev.target.result}" alt="Payment Screenshot Preview" />`;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    function generateRegistrationNumber() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 6; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+      return `SLY27-${code}`;
+    }
+
+    document.getElementById('payment-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('pay-form-error');
+      errBox.style.display = 'none';
+
+      if (!registrationDraft) {
+        errBox.textContent = 'Please complete the Team Registration form first.';
+        errBox.style.display = 'block';
+        return;
+      }
+      if (!sbClient) {
+        errBox.textContent = 'Supabase is not configured. Click "CONFIGURE SUPABASE" at the top.';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      const utr = document.getElementById('pay-utr').value.trim();
+      const file = document.getElementById('pay-screenshot').files[0];
+
+      if (!utr) {
+        errBox.textContent = 'Please enter your Transaction ID / UTR Number.';
+        errBox.style.display = 'block';
+        return;
+      }
+      if (!file) {
+        errBox.textContent = 'Please upload your Payment Screenshot (JPG, JPEG, PNG, or PDF).';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      const btn = document.getElementById('submit-payment-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loader-spinner"></span> SUBMITTING...';
+
+      try {
+        const regNumber = generateRegistrationNumber();
+        const ext = file.name.split('.').pop().toLowerCase();
+        const filePath = `${regNumber}-${Date.now()}.${ext}`;
+
+        const { error: uploadError } = await sbClient.storage
+          .from('payment-screenshots')
+          .upload(filePath, file, { upsert: false });
+        if (uploadError) throw uploadError;
+
+        const payload = {
+          registration_number: regNumber,
+          ...registrationDraft,
+          transaction_id: utr,
+          payment_screenshot_path: filePath
+        };
+
+        const { error: insertError } = await sbClient
+          .from('registrations')
+          .insert([payload]);
+        if (insertError) throw insertError;
+
+        document.getElementById('suc-reg-id').textContent = regNumber;
+        document.getElementById('suc-team-name').textContent = payload.team_name;
+        document.getElementById('suc-college').textContent = payload.college_name;
+        document.getElementById('suc-dept').textContent = payload.department;
+        document.getElementById('suc-ieee').textContent = payload.is_ieee_member
+          ? `Pending (${payload.ieee_membership_id})`
+          : 'Non-IEEE Member';
+
+        document.getElementById('registration-form').reset();
+        document.getElementById('payment-form').reset();
+        document.getElementById('screenshot-preview-box').style.display = 'none';
+        document.getElementById('ieee-id-container').style.display = 'none';
+        registrationDraft = null;
+
+        showToast('Registration submitted successfully!');
+        navigateTo('success');
+      } catch (err) {
+        console.error(err);
+        errBox.textContent = err.message || 'Failed to submit registration.';
+        errBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'SUBMIT PAYMENT';
+      }
+    });
+
+    /* ===================================================================
+       8. ADMIN AUTHENTICATION & DASHBOARD
+    ==================================================================== */
+    async function checkAdminSession() {
+      if (!sbClient) return;
+      const { data: { session } } = await sbClient.auth.getSession();
+      if (!session) return showAdminLogin();
+
+      const { data: adminRow, error } = await sbClient
+        .from('admin_users')
+        .select('id')
+        .eq('id', session.user.id)
+        .single();
+
+      if (error || !adminRow) return showAdminLogin();
+      document.getElementById('admin-login-view').style.display = 'none';
+      document.getElementById('admin-dashboard-view').style.display = 'block';
+      loadAdminRegistrations();
+    }
+
+    function showAdminLogin() {
+      document.getElementById('admin-login-view').style.display = 'block';
+      document.getElementById('admin-dashboard-view').style.display = 'none';
+    }
+
+    document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('admin-login-error');
+      errBox.style.display = 'none';
+
+      if (!sbClient) {
+        errBox.textContent = 'Supabase is not configured.';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      const email = document.getElementById('admin-email').value.trim();
+      const password = document.getElementById('admin-password').value;
+      const btn = document.getElementById('admin-login-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loader-spinner"></span> SIGNING IN...';
+
+      try {
+        const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+
+        const { data: adminRow, error: adminErr } = await sbClient
+          .from('admin_users')
+          .select('id')
+          .eq('id', data.user.id)
+          .single();
+
+        if (adminErr || !adminRow) {
+          await sbClient.auth.signOut();
+          throw new Error('Access denied: This account is not an authorized administrator.');
+        }
+
+        showToast('Signed in to Admin Dashboard.');
+        checkAdminSession();
+      } catch (err) {
+        errBox.textContent = err.message || 'Login failed.';
+        errBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'SIGN IN TO DASHBOARD';
+      }
+    });
+
+    async function adminSignOut() {
+      if (sbClient) await sbClient.auth.signOut();
+      showAdminLogin();
+      showToast('Signed out.');
+    }
+
+    async function loadAdminRegistrations() {
+      if (!sbClient) return;
+      const { data, error } = await sbClient
+        .from('registrations')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) return showToast('Error loading registrations: ' + error.message);
+      adminRegistrations = data || [];
+      updateAdminStats();
+      populateDepartmentFilter();
+      renderAdminTable();
+    }
+
+    function updateAdminStats() {
+      const total = adminRegistrations.length;
+      const pending = adminRegistrations.filter((r) => r.registration_status === 'Pending Verification').length;
+      const approved = adminRegistrations.filter((r) => r.registration_status === 'Approved').length;
+      const rejected = adminRegistrations.filter((r) => r.registration_status === 'Rejected').length;
+      const ieee = adminRegistrations.filter((r) => r.is_ieee_member).length;
+      const payVer = adminRegistrations.filter((r) => r.payment_verification_status === 'Verified').length;
+      const payPend = adminRegistrations.filter((r) => r.payment_verification_status === 'Pending Verification').length;
+
+      document.getElementById('st-total').textContent = total;
+      document.getElementById('st-pending').textContent = pending;
+      document.getElementById('st-approved').textContent = approved;
+      document.getElementById('st-rejected').textContent = rejected;
+      document.getElementById('st-ieee').textContent = ieee;
+      document.getElementById('st-non-ieee').textContent = total - ieee;
+      document.getElementById('st-pay-verified').textContent = payVer;
+      document.getElementById('st-pay-pending').textContent = payPend;
+    }
+
+    function populateDepartmentFilter() {
+      const sel = document.getElementById('flt-dept');
+      const depts = [...new Set(adminRegistrations.map((r) => r.department).filter(Boolean))].sort();
+      sel.innerHTML = '<option value="">All Departments</option>' +
+        depts.map((d) => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
+    }
+
+    function switchAdminTab(tab) {
+      currentAdminTab = tab;
+      document.querySelectorAll('.admin-tab-btn').forEach((b) => {
+        b.className = b.dataset.tab === tab ? 'btn btn-crimson btn-sm admin-tab-btn' : 'btn btn-silver btn-sm admin-tab-btn';
+      });
+      const isSettings = tab === 'settings';
+      document.getElementById('admin-registrations-panel').style.display = isSettings ? 'none' : 'block';
+      document.getElementById('admin-settings-panel').style.display = isSettings ? 'block' : 'none';
+      if (!isSettings) renderAdminTable();
+    }
+
+    function getStatusBadge(status) {
+      if (status === 'Verified' || status === 'Approved') return `<span class="badge badge-verified">${escapeHtml(status)}</span>`;
+      if (status === 'Rejected' || status === 'Not Verified') return `<span class="badge badge-rejected">${escapeHtml(status)}</span>`;
+      if (status === 'Not Applicable') return `<span class="badge badge-neutral">N/A</span>`;
+      return `<span class="badge badge-pending">${escapeHtml(status)}</span>`;
+    }
+
+    function renderAdminTable() {
+      const search = document.getElementById('flt-search').value.trim().toLowerCase();
+      const dept = document.getElementById('flt-dept').value;
+      const ieee = document.getElementById('flt-ieee').value;
+      const pay = document.getElementById('flt-pay').value;
+      const reg = document.getElementById('flt-reg').value;
+
+      const filtered = adminRegistrations.filter((r) => {
+        if (currentAdminTab === 'approved' && r.registration_status !== 'Approved') return false;
+        if (currentAdminTab === 'rejected' && r.registration_status !== 'Rejected') return false;
+        if (search && !(`${r.team_name} ${r.college_name} ${r.registration_number}`.toLowerCase().includes(search))) return false;
+        if (dept && r.department !== dept) return false;
+        if (ieee === 'yes' && !r.is_ieee_member) return false;
+        if (ieee === 'no' && r.is_ieee_member) return false;
+        if (pay && r.payment_verification_status !== pay) return false;
+        if (reg && r.registration_status !== reg) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById('admin-table-body');
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="16" style="text-align:center; padding:2rem; color:var(--silver);">No matching registrations found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((r) => `
+        <tr>
+          <td><strong>${escapeHtml(r.registration_number)}</strong></td>
+          <td>${escapeHtml(r.team_name)}</td>
+          <td>${escapeHtml(r.department)}</td>
+          <td>${escapeHtml(r.college_name)}</td>
+          <td>${escapeHtml(r.leader_name)}</td>
+          <td>${escapeHtml(r.leader_phone)}</td>
+          <td>${escapeHtml(r.member_name || '—')}</td>
+          <td>${escapeHtml(r.member_phone || '—')}</td>
+          <td>${r.is_ieee_member ? getStatusBadge(r.ieee_verification_status) : '<span class="badge badge-neutral">Non-IEEE</span>'}</td>
+          <td>${escapeHtml(r.ieee_membership_id || '—')}</td>
+          <td>₹${Number(r.payment_amount)}</td>
+          <td>${escapeHtml(r.transaction_id)}</td>
+          <td>${getStatusBadge(r.payment_verification_status)}</td>
+          <td>${new Date(r.created_at).toLocaleDateString()}</td>
+          <td>${getStatusBadge(r.registration_status)}</td>
+          <td><button class="btn btn-crimson btn-sm" type="button" onclick="openAdminDetail('${r.id}')">VIEW DETAILS</button></td>
+        </tr>
+      `).join('');
+    }
+
+    async function openAdminDetail(id) {
+      const r = adminRegistrations.find((x) => x.id === id);
+      if (!r) return;
+
+      document.getElementById('admin-detail-body').innerHTML = buildAdminDetailHtml(r, '<p style="color:var(--silver);">Loading screenshot...</p>');
+      document.getElementById('admin-detail-modal').classList.add('open');
+
+      if (sbClient && r.payment_screenshot_path) {
+        const { data, error } = await sbClient.storage
+          .from('payment-screenshots')
+          .createSignedUrl(r.payment_screenshot_path, 300);
+        const slot = document.getElementById('admin-screenshot-slot');
+        if (!slot) return;
+        if (!error && data?.signedUrl) {
+          const isPdf = r.payment_screenshot_path.toLowerCase().endsWith('.pdf');
+          slot.innerHTML = isPdf
+            ? `<a href="${data.signedUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-silver btn-sm">OPEN PDF PROOF</a>`
+            : `<a href="${data.signedUrl}" target="_blank" rel="noopener noreferrer"><img src="${data.signedUrl}" alt="Payment Screenshot" style="max-width:100%; max-height:260px; border-radius:8px; border:1px solid rgba(220,20,60,0.45);" /></a>`;
+        } else {
+          slot.innerHTML = '<p class="error-notice">Could not load signed URL for screenshot.</p>';
+        }
+      }
+    }
+
+    function buildAdminDetailHtml(r, screenshotHtml) {
+      const canApprove =
+        r.payment_verification_status === 'Verified' &&
+        (!r.is_ieee_member || r.ieee_verification_status === 'Verified') &&
+        r.team_name && r.department && r.college_name && r.leader_name && r.leader_phone;
+
+      return `
+        <div class="section-kicker">${escapeHtml(r.registration_number)}</div>
+        <h3 style="font-family:var(--font-display); font-size:1.75rem; margin-bottom:1rem;">${escapeHtml(r.team_name)}</h3>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:0.75rem; background:rgba(255,255,255,0.03); padding:1rem; border-radius:10px; margin-bottom:1.25rem;">
+          <div><strong>College:</strong> ${escapeHtml(r.college_name)}</div>
+          <div><strong>Department:</strong> ${escapeHtml(r.department)}</div>
+          <div><strong>Event:</strong> ${escapeHtml(r.selected_event)}</div>
+          <div><strong>Leader:</strong> ${escapeHtml(r.leader_name)} (${escapeHtml(r.leader_phone)})</div>
+          <div><strong>Member 2:</strong> ${escapeHtml(r.member_name || 'None')} ${r.member_phone ? `(${escapeHtml(r.member_phone)})` : ''}</div>
+          <div><strong>Reg Status:</strong> ${getStatusBadge(r.registration_status)}</div>
+        </div>
+
+        <div style="border:1px solid rgba(220,20,60,0.3); border-radius:10px; padding:1rem; margin-bottom:1rem;">
+          <h4 style="font-family:var(--font-tech); color:#ff859d; margin-bottom:0.5rem;">IEEE VERIFICATION</h4>
+          <p><strong>Member:</strong> ${r.is_ieee_member ? 'YES' : 'NO'} &nbsp;|&nbsp; <strong>ID:</strong> ${escapeHtml(r.ieee_membership_id || 'N/A')} &nbsp;|&nbsp; <strong>Status:</strong> ${getStatusBadge(r.ieee_verification_status)}</p>
+          ${r.is_ieee_member ? `
+            <div style="display:flex; gap:0.65rem; margin-top:0.75rem; flex-wrap:wrap;">
+              <button class="btn btn-crimson btn-sm" type="button" onclick="updateIeeeStatus('${r.id}', 'Verified')">VERIFY MEMBERSHIP</button>
+              <button class="btn btn-silver btn-sm" type="button" onclick="updateIeeeStatus('${r.id}', 'Not Verified')">REJECT MEMBERSHIP</button>
+            </div>
+          ` : ''}
+        </div>
+
+        <div style="border:1px solid rgba(220,20,60,0.3); border-radius:10px; padding:1rem; margin-bottom:1rem;">
+          <h4 style="font-family:var(--font-tech); color:#ff859d; margin-bottom:0.5rem;">PAYMENT VERIFICATION</h4>
+          <p><strong>Amount:</strong> ₹${Number(r.payment_amount)} &nbsp;|&nbsp; <strong>Transaction ID:</strong> ${escapeHtml(r.transaction_id)} &nbsp;|&nbsp; <strong>Status:</strong> ${getStatusBadge(r.payment_verification_status)}</p>
+          <div id="admin-screenshot-slot" style="margin:0.85rem 0;">${screenshotHtml}</div>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button class="btn btn-crimson btn-sm" type="button" onclick="updatePaymentStatus('${r.id}', 'Verified')">VERIFY PAYMENT</button>
+            <button class="btn btn-silver btn-sm" type="button" onclick="updatePaymentStatus('${r.id}', 'Rejected')">REJECT PAYMENT</button>
+          </div>
+        </div>
+
+        <div style="border:1px solid rgba(255,30,66,0.45); border-radius:10px; padding:1rem;">
+          <h4 style="font-family:var(--font-tech); color:#ff859d; margin-bottom:0.5rem;">FINAL APPROVAL</h4>
+          ${!canApprove ? `<p class="error-notice" style="margin-bottom:0.75rem;">Only approve when payment is verified and, for IEEE members, membership is verified.</p>` : ''}
+          <div class="form-group" style="margin-bottom:0.75rem;">
+            <label for="admin-rejection-reason">Rejection Reason (if rejecting)</label>
+            <input type="text" id="admin-rejection-reason" value="${escapeHtml(r.rejection_reason || '')}" placeholder="Enter reason for rejection..." />
+          </div>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap; justify-content:space-between;">
+            <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+              <button class="btn btn-crimson btn-sm" type="button" ${!canApprove ? 'disabled style="opacity:0.45; cursor:not-allowed;"' : ''} onclick="updateFinalStatus('${r.id}', 'Approved')">APPROVE REGISTRATION</button>
+              <button class="btn btn-silver btn-sm" type="button" onclick="updateFinalStatus('${r.id}', 'Rejected')">REJECT REGISTRATION</button>
+            </div>
+            <button class="btn btn-silver btn-sm" type="button" onclick="deleteRegistration('${r.id}')">🗑 DELETE</button>
+          </div>
+        </div>
+      `;
+    }
+
+    async function updateIeeeStatus(id, status) {
+      const { error } = await sbClient.from('registrations').update({ ieee_verification_status: status }).eq('id', id);
+      if (error) return showToast(error.message);
+      showToast(`IEEE Membership marked as ${status}.`);
+      await loadAdminRegistrations();
+      openAdminDetail(id);
+    }
+
+    async function updatePaymentStatus(id, status) {
+      const reasonEl = document.getElementById('admin-rejection-reason');
+      const reason = status === 'Rejected' ? (reasonEl?.value.trim() || 'Payment verification failed') : null;
+      const payload = { payment_verification_status: status };
+      if (reason) payload.rejection_reason = reason;
+
+      const { error } = await sbClient.from('registrations').update(payload).eq('id', id);
+      if (error) return showToast(error.message);
+      showToast(`Payment marked as ${status}.`);
+      await loadAdminRegistrations();
+      openAdminDetail(id);
+    }
+
+    async function updateFinalStatus(id, status) {
+      const reasonEl = document.getElementById('admin-rejection-reason');
+      const reason = status === 'Rejected' ? (reasonEl?.value.trim() || 'Rejected by admin') : null;
+
+      if (status === 'Approved') {
+        const r = adminRegistrations.find((x) => x.id === id);
+        if (!r || r.payment_verification_status !== 'Verified' || (r.is_ieee_member && r.ieee_verification_status !== 'Verified')) {
+          return showToast('Cannot approve until payment and IEEE membership (if applicable) are verified.');
+        }
+      }
+
+      const { error } = await sbClient.from('registrations').update({ registration_status: status, rejection_reason: reason }).eq('id', id);
+      if (error) return showToast(error.message);
+      showToast(`Registration ${status}.`);
+      await loadAdminRegistrations();
+      openAdminDetail(id);
+    }
+
+    async function deleteRegistration(id) {
+      if (!confirm('Are you sure you want to permanently delete this registration?')) return;
+      const { error } = await sbClient.from('registrations').delete().eq('id', id);
+      if (error) return showToast(error.message);
+      closeModal('admin-detail-modal');
+      showToast('Registration deleted.');
+      loadAdminRegistrations();
+    }
+
+    /* ===================================================================
+       9. ADMIN SETTINGS & CSV EXPORT
+    ==================================================================== */
+    document.getElementById('admin-settings-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!sbClient) return;
+
+      let qrUrl = eventSettings.payment_qr_url;
+      const qrFile = document.getElementById('set-qr-file').files[0];
+
+      try {
+        if (qrFile) {
+          const path = `official-qr-${Date.now()}.${qrFile.name.split('.').pop()}`;
+          const { error: upErr } = await sbClient.storage.from('official-qr').upload(path, qrFile, { upsert: true });
+          if (upErr) throw upErr;
+          const { data: pub } = sbClient.storage.from('official-qr').getPublicUrl(path);
+          qrUrl = pub.publicUrl;
+        }
+
+        const updated = {
+          ieee_fee: Number(document.getElementById('set-ieee-fee').value),
+          non_ieee_fee: Number(document.getElementById('set-non-ieee-fee').value),
+          fee_basis: document.getElementById('set-fee-basis').value,
+          registration_enabled: document.getElementById('set-reg-enabled').value === 'true',
+          allow_event_selection: document.getElementById('set-allow-event-sel').value === 'true',
+          whatsapp_link: document.getElementById('set-whatsapp').value.trim(),
+          payment_qr_url: qrUrl
+        };
+
+        const { error } = await sbClient.from('event_settings').update(updated).eq('id', 1);
+        if (error) throw error;
+
+        eventSettings = { ...eventSettings, ...updated };
+        applySettingsToUI();
+        showToast('Event settings saved to Supabase!');
+      } catch (err) {
+        showToast('Error saving settings: ' + err.message);
+      }
+    });
+
+    function exportRegistrationsCsv() {
+      if (!adminRegistrations.length) return showToast('No registrations to export.');
+      const headers = [
+        'Registration ID', 'Team Name', 'Department', 'College',
+        'Leader Name', 'Leader Contact', 'Member Name', 'Member Contact',
+        'Selected Event', 'IEEE Member', 'IEEE ID', 'IEEE Verification',
+        'Payment Amount', 'Transaction ID', 'Payment Status', 'Registration Status', 'Created At'
+      ];
+      const rows = adminRegistrations.map((r) => [
+        r.registration_number, r.team_name, r.department, r.college_name,
+        r.leader_name, r.leader_phone, r.member_name || '', r.member_phone || '',
+        r.selected_event, r.is_ieee_member ? 'YES' : 'NO', r.ieee_membership_id || '',
+        r.ieee_verification_status, r.payment_amount, r.transaction_id,
+        r.payment_verification_status, r.registration_status, r.created_at
+      ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','));
+
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SLYTHERIN27-Registrations-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = msg;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3500);
+    }
+
+    loadEventSettings();
+  </script>
+</body>
+</html>
